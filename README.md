@@ -54,6 +54,35 @@ HamzaOS **قيد التطوير**. جُرّب على حاسوب حقيقي وا�
 لم يكتمل بعد: تعريف الشبكة اللاسلكية (Wi-Fi)، والصوت على بعض الأجهزة، وتشغيل فيديو MP4.
 قد لا يعمل كل جهاز من أول مرة، وتقارير الأخطاء تساعد على إصلاحه.
 
+### أسئلة شائعة
+
+**هل HamzaOS مبني على لينكس؟**
+لا. لا يحتوي النظام على نواة لينكس ولا على أي ملف من ملفاتها (مثل `vmlinuz` أو `initrd`).
+عند فتح ملف النظام تجد في قسم الإقلاع ملفين أساسيين كُتبا من الصفر:
+محمّل الإقلاع `BOOTX64.EFI` بحجم 15 كيلوبايت تقريبًا، والنواة `KERNEL64.BIN` بحجم 505 كيلوبايت تقريبًا.
+
+**إذا كانت النواة بهذا الصغر، فلماذا حجم ملف التحميل 270 ميغابايت؟**
+لأن ملف التحميل صورة كاملة لذاكرة USB، وفيها مع النواة البرامجُ والخطوط وأكبرها متصفح الويب.
+المتصفح مبني على محرك Ladybird المفتوح المصدر ومكتباته، وهي مذكورة مع تراخيصها في [CREDITS.txt](CREDITS.txt).
+أما النواة ومحمّل الإقلاع والتعريفات ونظام الملفات ومكدّس الشبكة وسطح المكتب فمكتوبة من الصفر.
+
+**ماذا يعني الرمز H161 في اسم الملف؟**
+هو رقم الإصدار: الإصدار رقم 161 من HamzaOS. ولا علاقة له بأي لوحة أم أو جيل معيّن من المعالجات.
+
+**على أي الحواسيب يعمل؟**
+على الحواسيب الشخصية ذات المعالجات 64 بت من إنتل أو AMD، من أي جيل، إذا كانت تقلع بنظام UEFI،
+وهو موجود في أغلب الحواسيب المصنوعة منذ نحو عام 2012.
+
+**ماذا يوجد في ملفَي «Source code (zip)» و«Source code (tar.gz)» في صفحة الإصدارات؟**
+يضيفهما GitHub تلقائيًا إلى كل إصدار، وفيهما ملفات هذه الصفحة فقط (الشرح والصور والمقالات والترخيص)،
+وليس فيهما الشيفرة المصدرية للنظام، لأن HamzaOS ليس مفتوح المصدر.
+
+**هل يعمل Wi-Fi؟**
+ليس بعد. تعريف الشبكة اللاسلكية قيد التطوير ولم يكتمل. الاتصال بالإنترنت يعمل حاليًا عبر الشبكة السلكية (كابل).
+
+**منذ متى يُطوَّر المشروع؟**
+منذ عام 2023، ومرّ بأكثر من 160 إصدارًا متتاليًا.
+
 ### الترخيص
 
 HamzaOS **ليس مفتوح المصدر**. يُسمح بتحميل النسخ الرسمية غير المعدّلة وتشغيلها للاستخدام الشخصي،
@@ -106,6 +135,35 @@ To install on the internal disk (this erases that disk), type `install-os` in th
 HamzaOS is **in development**. It has been tested on one real computer and in the QEMU emulator.
 Not finished yet: the Wi-Fi driver, sound on some machines, and MP4 video.
 Not every computer will work on the first try; error reports help fix it.
+
+### Frequently asked questions
+
+**Is HamzaOS based on Linux?**
+No. It contains no Linux kernel and none of its files (such as `vmlinuz` or `initrd`).
+The boot partition holds two main files written from scratch: the boot loader `BOOTX64.EFI` (about 15 KB)
+and the kernel `KERNEL64.BIN` (about 505 KB).
+
+**If the kernel is that small, why is the download 270 MB?**
+The download is a full USB disk image. Besides the kernel it holds the programs and fonts, and the largest part is the web browser.
+The browser is built on the open-source Ladybird engine and its libraries, listed with their licenses in [CREDITS.txt](CREDITS.txt).
+The kernel, boot loader, drivers, file system, network stack and desktop are written from scratch.
+
+**What does H161 in the file name mean?**
+It is the version number: release 161 of HamzaOS. It has nothing to do with any motherboard or processor generation.
+
+**Which computers does it run on?**
+64-bit PCs with Intel or AMD processors of any generation that boot with UEFI,
+which most PCs made since about 2012 do.
+
+**What is in "Source code (zip)" and "Source code (tar.gz)" on the releases page?**
+GitHub adds them to every release automatically. They hold only the files of this page (description, pictures, articles and license),
+not the source code of the system, because HamzaOS is not open source.
+
+**Does Wi-Fi work?**
+Not yet. The Wi-Fi driver is in development and not finished. Internet works today over wired (cable) networking.
+
+**How long has it been in development?**
+Since 2023, through more than 160 successive releases.
 
 ### License
 
