@@ -62,6 +62,7 @@ HamzaOS **ليس مفتوح المصدر**. يُسمح بتحميل النسخ �
 
 ### مقالات
 
+- [HamzaOS: كيف يعمل، وكيف تثبّته، وما مواصفاته (مع الاختصارات وأوامر الطرفية)](articles/ar-about-hamzaos.md)
 - [لماذا أبني نظام تشغيل من الصفر؟](articles/ar-why-from-scratch.md)
 
 </div>
@@ -114,6 +115,7 @@ Third-party libraries and their licenses are listed in [CREDITS.txt](CREDITS.txt
 
 ### Articles
 
+- [HamzaOS: how it works, how to install it, and what it needs (with shortcuts and terminal commands)](articles/en-about-hamzaos.md)
 - [Why I am building an operating system from scratch](articles/en-why-from-scratch.md)
 
 ---
