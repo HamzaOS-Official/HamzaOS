@@ -21,10 +21,17 @@
 HamzaOS نظام تشغيل مستقل، نواته مكتوبة من الصفر بلغتَي C والتجميع (Assembly)، فهو ليس مبنيًا على لينكس ولا على ويندوز.
 صمّمه وكتبه **حمزه جبار حسين الباجلان** من العراق.
 
+### الإصدار الأخير: H201 (26 كانون الأول 2026)
+
+واجهة جديدة بالكامل: لوحات شفافة، وأيقونات وخلفية مرسومة لـ HamzaOS، ومدير ملفات بمجلدات ملوّنة، وإعدادات للفأرة ولوحة المفاتيح، وساعة تُضبط من الإنترنت، وتشفير للملفات، ومتصفح أسرع وأثبت.
+هذه نسخة تجريبية بختم التجربة. [ما الجديد بالتفصيل](articles/hamzaos-h201.md) · [صفحة الإصدارات](../../releases)
+
+![سطح مكتب HamzaOS H201](screenshots/desktop-h201.png)
+
 ### ما الذي يحويه النظام؟
 
 - **نواة 64 بت خاصة** تعمل على جميع أنوية المعالج، مع ذاكرة محمية وعزل للبرامج.
-- **الأقراص:** NVMe و SATA وذاكرات USB والأقراص الخارجية.
+- **الأقراص:** NVMe و SATA وذاكرات USB، وقراءة exFAT و NTFS، والكتابة على FAT32.
 - **سطح مكتب عربي وإنجليزي** يدعم الكتابة من اليمين إلى اليسار، بنوافذ يمكن إلصاقها بحواف الشاشة، واختصارات لوحة المفاتيح.
 - **مدير ملفات** بتبويبات، وبحث عربي ذكي لا يفرّق بين أشكال الهمزة والتاء المربوطة والألف المقصورة.
 - **مراقب النظام** لأداء المعالج والذاكرة، وأداة لتنظيف القرص.
@@ -33,7 +40,7 @@ HamzaOS نظام تشغيل مستقل، نواته مكتوبة من الصفر
 - **الصوت والفيديو** (MP3 و OGG و FLAC و WAV و WebM و MKV) تُفتح من مدير الملفات وتُشغَّل في المتصفح.
 - **متصفح ويب** مبني على محرك Ladybird المفتوح المصدر، يشغّل الصوت والفيديو بصيغ Opus و Vorbis و FLAC و VP8 و VP9.
 - **حارس حمزة:** يفحص ملفات النظام عند الإقلاع، ويكشف أي تلاعب ويصلحه.
-- **توقيع رقمي** باسم **HamzaJabbarH101OS** على كل نسخة رسمية.
+- **توقيع رقمي** باسم **HamzaJabbarH101OS** للنسخ الرسمية. النسخ التجريبية (ومنها H201) تحمل ختم التجربة، ويعرض النظام نوع الختم بالأمر `verify`.
 
 ### المتطلبات
 
@@ -59,15 +66,15 @@ HamzaOS **قيد التطوير**. جُرّب على حاسوب حقيقي وا�
 **هل HamzaOS مبني على لينكس؟**
 لا. لا يحتوي النظام على نواة لينكس ولا على أي ملف من ملفاتها (مثل `vmlinuz` أو `initrd`).
 عند فتح ملف النظام تجد في قسم الإقلاع ملفين أساسيين كُتبا من الصفر:
-محمّل الإقلاع `BOOTX64.EFI` بحجم 15 كيلوبايت تقريبًا، والنواة `KERNEL64.BIN` بحجم 505 كيلوبايت تقريبًا.
+محمّل الإقلاع `BOOTX64.EFI` بحجم 15 كيلوبايت تقريبًا، والنواة `KERNEL64.BIN` بحجم 810 كيلوبايت تقريبًا.
 
-**إذا كانت النواة بهذا الصغر، فلماذا حجم ملف التحميل 270 ميغابايت؟**
+**إذا كانت النواة بهذا الصغر، فلماذا حجم ملف التحميل 260 ميغابايت؟**
 لأن ملف التحميل صورة كاملة لذاكرة USB، وفيها مع النواة البرامجُ والخطوط وأكبرها متصفح الويب.
 المتصفح مبني على محرك Ladybird المفتوح المصدر ومكتباته، وهي مذكورة مع تراخيصها في [CREDITS.txt](CREDITS.txt).
 أما النواة ومحمّل الإقلاع والتعريفات ونظام الملفات ومكدّس الشبكة وسطح المكتب فمكتوبة من الصفر.
 
-**ماذا يعني الرمز H161 في اسم الملف؟**
-هو رقم الإصدار: الإصدار رقم 161 من HamzaOS. ولا علاقة له بأي لوحة أم أو جيل معيّن من المعالجات.
+**ماذا يعني الرمز H201 في اسم الملف؟**
+هو رقم الإصدار: الإصدار رقم 201 من HamzaOS. ولا علاقة له بأي لوحة أم أو جيل معيّن من المعالجات.
 
 **على أي الحواسيب يعمل؟**
 على الحواسيب الشخصية ذات المعالجات 64 بت من إنتل أو AMD، من أي جيل، إذا كانت تقلع بنظام UEFI،
@@ -103,10 +110,15 @@ HamzaOS **ليس مفتوح المصدر**. يُسمح بتحميل النسخ �
 HamzaOS is an independent operating system. Its kernel is written from scratch in C and Assembly — it is not based on Linux or Windows.
 It is designed and written by **Hamza Jabbar Hussein Al-Bajlan** from Iraq.
 
+### Latest release: H201 (26 December 2026)
+
+A completely new interface: transparent panels, icons and wallpaper drawn for HamzaOS, a file manager with coloured folders, mouse and keyboard settings, a clock that sets itself from the internet, file encryption, and a faster, steadier browser.
+This is a preview with the test seal. [What is new in detail](articles/hamzaos-h201.md) · [Releases page](../../releases)
+
 ### What is inside
 
 - **Own 64-bit kernel** running on all CPU cores, with protected memory and isolated programs.
-- **Storage:** NVMe, SATA, USB sticks and external drives.
+- **Storage:** NVMe, SATA and USB sticks; reads exFAT and NTFS, writes FAT32.
 - **Arabic and English desktop** with right-to-left text, window snapping and keyboard shortcuts.
 - **File manager** with tabs and smart Arabic search that ignores the different forms of hamza, taa marbuta and alif maqsura.
 - **System monitor** for CPU and memory, plus a disk cleanup tool.
@@ -115,7 +127,7 @@ It is designed and written by **Hamza Jabbar Hussein Al-Bajlan** from Iraq.
 - **Audio and video files** (MP3, OGG, FLAC, WAV, WebM, MKV) open from the file manager and play in the browser.
 - **Web browser** built on the open-source Ladybird engine, playing Opus, Vorbis, FLAC, VP8 and VP9 audio and video.
 - **Hamza Guard:** checks system files at boot, detects tampering and repairs it.
-- **Digital signature** named **HamzaJabbarH101OS** on every official release.
+- **Digital signature** named **HamzaJabbarH101OS** for official releases. Previews (H201 included) carry the test seal; the `verify` command shows which one you have.
 
 ### Requirements
 
@@ -141,15 +153,15 @@ Not every computer will work on the first try; error reports help fix it.
 **Is HamzaOS based on Linux?**
 No. It contains no Linux kernel and none of its files (such as `vmlinuz` or `initrd`).
 The boot partition holds two main files written from scratch: the boot loader `BOOTX64.EFI` (about 15 KB)
-and the kernel `KERNEL64.BIN` (about 505 KB).
+and the kernel `KERNEL64.BIN` (about 810 KB).
 
-**If the kernel is that small, why is the download 270 MB?**
+**If the kernel is that small, why is the download 260 MB?**
 The download is a full USB disk image. Besides the kernel it holds the programs and fonts, and the largest part is the web browser.
 The browser is built on the open-source Ladybird engine and its libraries, listed with their licenses in [CREDITS.txt](CREDITS.txt).
 The kernel, boot loader, drivers, file system, network stack and desktop are written from scratch.
 
-**What does H161 in the file name mean?**
-It is the version number: release 161 of HamzaOS. It has nothing to do with any motherboard or processor generation.
+**What does H201 in the file name mean?**
+It is the version number: release 201 of HamzaOS. It has nothing to do with any motherboard or processor generation.
 
 **Which computers does it run on?**
 64-bit PCs with Intel or AMD processors of any generation that boot with UEFI,

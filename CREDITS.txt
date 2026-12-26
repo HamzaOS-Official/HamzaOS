@@ -6,11 +6,11 @@ HamzaOS - من صنع كل جزء
 
 المواصفات المنشورة التي كُتبت الشيفرة وفقها (قواعد، لا شيفرة):
     كتب معالجات Intel و AMD (x86 و x86-64)، UEFI، ACPI، PCI، USB (xHCI و HID و Mass Storage)،
-    NVMe، AHCI/SATA، Intel HD Audio، وثائق RFC للشبكة (ARP، IP، DHCP، DNS، UDP، TCP، HTTP، الكعكات RFC 6265، gzip RFC 1952)،
+    NVMe، AHCI/SATA، Intel HD Audio، وثائق RFC للشبكة (ARP، IP، DHCP، DNS، UDP، TCP، HTTP، NTP RFC 5905، الكعكات RFC 6265، gzip RFC 1952)،
     FIPS 180-4 (SHA-256 و SHA-512)، RFC 8032 (Ed25519)،
     صيغ الصور: PNG و Deflate (RFC 1950 و 1951)، GIF89a، JPEG (ITU T.81)،
     ويونيكود للعربية (UTF-8، أشكال الحروف واتجاه النص)، ومواصفات HTML و CSS المنشورة، ومواصفة لغة JavaScript (ECMAScript)،
-    وجداول الترميزين windows-1256 و ISO-8859-6.
+    وجداول الترميزين العربيين 1256 و ISO-8859-6.
     جداول الأرقام الثابتة داخل SHA و JPEG وجداول الترميز جزء من المواصفات نفسها.
     أرقام تعريف الأجهزة (مثل Intel VMD) معلومات عامة عن العتاد.
 
@@ -60,7 +60,7 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
                    21.1.8    https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/llvm-project-21.1.8.src.tar.xz
                    Apache 2.0 with LLVM Exceptions                              /system/licenses/llvm-LICENSE.txt
                    مكتبة C++ القياسية: (c) LLVM Project ومساهموه. مبنية كما هي فوق musl، ثابتة، داخل برنامج الاختبار cxxtest فقط.
-                   أُضيف لها رأس صغير مكتوب لـ HamzaOS (tools/sysroot-extra/include/linux/futex.h: أرقام futex فقط).
+                   أُضيف لها رأس صغير مكتوب لـ HamzaOS (futex.h: أرقام futex فقط).
 
   أول مكتبات Ladybird (من H149): مبنية كما هي دون تغيير فوق musl (tools/build_libs149.sh)، ثابتة، داخل برنامج الاختبار gfxlibs فقط:
   zlib             1.4       https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.xz
@@ -90,7 +90,7 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
                    MIT: (c) Daniel Veillard ومساهموه                                         /system/licenses/libxml2-Copyright.txt
   OpenSSL          4.1.0     https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz
                    Apache 2.0: (c) The OpenSSL Project Authors                              /system/licenses/openssl-LICENSE.txt
-                   (بُنيت دون الأجزاء التي تحتاج رؤوس نواة لينكس: no-secure-memory no-afalgeng no-ktls no-devcryptoeng)
+                   (بُنيت دون الأجزاء التي تحتاج رؤوس نواة أخرى: no-secure-memory no-afalgeng no-ktls no-devcryptoeng)
   curl             8.23.0    https://curl.se/download/curl-8.23.0.tar.xz
                    curl license (شبيهة بـ MIT): (c) Daniel Stenberg ومساهموه                 /system/licenses/curl-COPYING.txt
   SQLite           3.54.1    https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
@@ -140,7 +140,7 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
                    https://chromium.googlesource.com/angle/angle/+archive/d9fc4a372074b1079c193c422fc4a180e79b6636/include.tar.gz
                    BSD 3-Clause: (c) The ANGLE Project Authors                              /system/licenses/angle-LICENSE.txt
   FFmpeg (ملفات الرؤوس فقط، للترجمة)  9.0.2   https://github.com/ffmpeg/ffmpeg/archive/refs/tags/n9.0.2.tar.gz
-                   LGPL 2.1 أو أحدث. لا شيفرة FFmpeg في النظام: Ladybird على لينكس يحمّل FFmpeg وقت التشغيل إن وُجد،
+                   LGPL 2.1 أو أحدث. لا شيفرة FFmpeg في النظام: Ladybird على أنظمة أخرى يحمّل FFmpeg وقت التشغيل إن وُجد،
                    و HamzaOS ليس فيه FFmpeg ولن يكون (من H156 الصوت والفيديو بمكتبات الدفعة الخامسة).
                                                                                             /system/licenses/ffmpeg-headers-COPYING.LGPLv2.1.txt
   Chromium HSTS preload list (بيانات تُترجم داخل المتصفح)  https://raw.githubusercontent.com/chromium/chromium/main/net/http/transport_security_state_static.json
@@ -150,7 +150,7 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
                    تعديلات HamzaOS (tools/ladybird_hamzaos.py): ملفات CMake فقط (إطفاء libedit و SDL3 و fontconfig و dbus
                    و Qt، و ICU 79.1)، وسطر واحد في Services/Compositor/OpenGLContext.h يطفئ WebGL (لا مشغّل رسوم بعد).
                    ومن H156: تسجيل فكّاكات HamzaOS في Services/MediaServer/main.cpp بدل FFmpeg، ومخرج صوت HamzaOS
-                   في AudioServer (شروط LADYBIRD_HAMZAOS، والبناء على لينكس لا يتغير).
+                   في AudioServer (شروط LADYBIRD_HAMZAOS، والبناء على الأنظمة الأخرى لا يتغير).
   مكتبات Rust الصغيرة (crates) التي يطلبها Ladybird: 440 من https://crates.io (Cargo.lock في شيفرة Ladybird)،
                    أغلبها MIT أو Apache 2.0. القائمة الكاملة (الاسم والإصدار ونص الرخصة لكل واحدة) يولّدها بناء Ladybird:
                    /system/licenses/ladybird-third-party-LICENSES.txt
@@ -161,9 +161,9 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
                    SIL Open Font License 1.1: (c) Red Hat, Inc. (Sans و Serif و Mono)        /system/licenses/liberation-fonts-LICENSE.txt
   Noto Naskh Arabic        https://github.com/google/fonts/raw/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf
                    SIL Open Font License 1.1: (c) The Noto Project Authors                     /system/licenses/noto-naskh-arabic-OFL.txt
-  رؤوس لينكس للبرامج (Linux UAPI headers، من حزمة linux-libc-dev 7.0.0 على حاسبة البناء): ثوابت وأشكال بيانات فقط،
-                   تضمّنها شيفرة Ladybird المكتوبة للينكس وقت الترجمة. رخصتها GPL-2.0 WITH Linux-syscall-note، والملاحظة
-                   تسمح صراحة لأي برنامج باستعمالها دون أن يصير برنامجه GPL. لا شيفرة لينكس في HamzaOS، ونواة HamzaOS ليست لينكس.
+  رؤوس UAPI (من حزمة linux-libc-dev 7.0.0 على حاسبة البناء): ثوابت وأشكال بيانات فقط،
+                   تضمّنها شيفرة Ladybird وقت الترجمة. رخصتها GPL-2.0 WITH Linux-syscall-note، والملاحظة
+                   تسمح صراحة لأي برنامج باستعمالها دون أن يصير برنامجه GPL. لا شيفرة من نظام آخر في HamzaOS، ونواته مكتوبة من الصفر.
                    (رأس futex.h الذي تستعمله libc++ مكتوب لـ HamzaOS: tools/sysroot-extra.)
   أدوات بناء فقط (ليست في النظام): pkgconf 3.0.11 (https://distfiles.ariadne.space/pkgconf/)، gn.
 
@@ -188,8 +188,6 @@ firmware الأجهزة (من H159، بموافقة صاحب النظام): بط
   dr_flac (فك FLAC، ملف رأس واحد) 0.13.5   https://github.com/mackron/dr_libs (dr_flac.h، نُزّل في H156)
                    ملكية عامة (Unlicense) أو MIT-0، نختار الملكية العامة: David Reid          /system/licenses/dr_flac-LICENSE.txt
   أدوات بناء فقط (ليست في النظام): meson 1.12.1 (https://github.com/mesonbuild/meson، Apache 2.0) لبناء dav1d، و nasm.
-  صفحة تجربة الصوت والفيديو (/system/ladybird/share/mediatest): أصوات ونقوش صنعناها (tools/mediatest156)، رُمّزت على
-                   حاسبة البناء بمرمّزات libvpx و Opus و Vorbis نفسها (المرمّزات ليست في النظام).
 
 القائمة التالية هي المخطط لها، وتُحدَّث (مع الإصدار والمصدر) عند إضافة كل واحدة:
 
