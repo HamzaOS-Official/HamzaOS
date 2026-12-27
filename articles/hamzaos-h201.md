@@ -2,7 +2,7 @@
 
 ## HamzaOS H201: واجهة جديدة بالكامل
 
-**الملف:** `HamzaOS-H201-USB.zip`. فُكّ ضغطه، واكتب ملف `.img` على ذاكرة USB ببرنامج Rufus (وضع DD Image). الكتابة تمسح كل ما على الذاكرة.
+**الملف:** `HamzaOS-H201-Official-USB.zip`. فُكّ ضغطه، واكتب ملف `.img` على ذاكرة USB ببرنامج Rufus (وضع DD Image). الكتابة تمسح كل ما على الذاكرة.
 
 ### الجديد منذ H161
 
@@ -21,7 +21,8 @@
 - النظام قيد التطوير. جُرّبت واجهته على حاسوب حقيقي واحد، وجُرّب التحديث والتثبيت في المحاكي.
 - الشبكة اللاسلكية (Wi-Fi) والبلوتوث لا يعملان بعد. الإنترنت بالكابل فقط.
 - قد يتوقف الفيديو في بعض المواقع.
-- هذه نسخة تجريبية: ختمها هو **ختم التجربة**، وليس الختم الرسمي HamzaJabbarH101OS.
+- هذه أول نسخة بالختم الرسمي **HamzaJabbarH101OS**. للتأكد، اكتب verify في الطرفية. وهي ترفض أي تحديث لا يحمل هذا الختم.
+- النسخ السابقة لا تعرف الختم الرسمي، فأمر update فيها يرفض هذه النسخة. الانتقال إليها يكون بتثبيت جديد بعد نسخ ملفاتك.
 - انسخ ملفاتك المهمة قبل التثبيت على القرص الداخلي، فالتثبيت يمسحه.
 
 </div>
@@ -30,7 +31,7 @@
 
 ## HamzaOS H201: a completely new interface
 
-**File:** `HamzaOS-H201-USB.zip`. Unzip it and write the `.img` file to a USB stick with Rufus (DD Image mode). This erases the stick.
+**File:** `HamzaOS-H201-Official-USB.zip`. Unzip it and write the `.img` file to a USB stick with Rufus (DD Image mode). This erases the stick.
 
 ### New since H161
 
@@ -49,9 +50,10 @@
 - HamzaOS is in development. The interface was tried on one real computer; updating and installing were tested in an emulator.
 - Wi-Fi and Bluetooth do not work yet. Internet is by cable only.
 - Video may stop on some websites.
-- This is a preview: it carries the **test seal**, not the official HamzaJabbarH101OS seal.
+- This is the first release with the official **HamzaJabbarH101OS** seal. To check it, type verify in the terminal. It refuses any update without this seal.
+- Earlier versions do not know the official seal, so their update command refuses this release. To move to it, back up your files and install it fresh.
 - Back up important files before installing on an internal disk, because installing erases it.
 
-**SHA-256** (`HamzaOS-H201-USB.zip`): `dab54f14f09bb974e7e9fd4e6eddde43a7e01c23287773f05e95aaec19427c79`
+**SHA-256** (`HamzaOS-H201-Official-USB.zip`): `07ca3859c03045b4cb5c82a1c4270c58770b97c45b23a5d1b0bc1d6d800275c3`
 
 © 2026 Hamza Jabbar Hussein Al-Bajlan (حمزه جبار حسين الباجلان). All rights reserved.

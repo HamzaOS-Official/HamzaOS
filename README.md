@@ -24,7 +24,7 @@ HamzaOS نظام تشغيل مستقل، نواته مكتوبة من الصفر
 ### الإصدار الأخير: H201 (26 كانون الأول 2026)
 
 واجهة جديدة بالكامل: لوحات شفافة، وأيقونات وخلفية مرسومة لـ HamzaOS، ومدير ملفات بمجلدات ملوّنة، وإعدادات للفأرة ولوحة المفاتيح، وساعة تُضبط من الإنترنت، وتشفير للملفات، ومتصفح أسرع وأثبت.
-هذه نسخة تجريبية بختم التجربة. [ما الجديد بالتفصيل](articles/hamzaos-h201.md) · [صفحة الإصدارات](../../releases)
+هذه أول نسخة بالختم الرسمي HamzaJabbarH101OS. [ما الجديد بالتفصيل](articles/hamzaos-h201.md) · [صفحة الإصدارات](../../releases)
 
 ![سطح مكتب HamzaOS H201](screenshots/desktop-h201.png)
 
@@ -40,7 +40,7 @@ HamzaOS نظام تشغيل مستقل، نواته مكتوبة من الصفر
 - **الصوت والفيديو** (MP3 و OGG و FLAC و WAV و WebM و MKV) تُفتح من مدير الملفات وتُشغَّل في المتصفح.
 - **متصفح ويب** مبني على محرك Ladybird المفتوح المصدر، يشغّل الصوت والفيديو بصيغ Opus و Vorbis و FLAC و VP8 و VP9.
 - **حارس حمزة:** يفحص ملفات النظام عند الإقلاع، ويكشف أي تلاعب ويصلحه.
-- **توقيع رقمي** باسم **HamzaJabbarH101OS** للنسخ الرسمية. النسخ التجريبية (ومنها H201) تحمل ختم التجربة، ويعرض النظام نوع الختم بالأمر `verify`.
+- **توقيع رقمي** باسم **HamzaJabbarH101OS** للنسخ الرسمية، ابتداءً من H201. ويعرض النظام نوع الختم بالأمر `verify`.
 
 ### المتطلبات
 
@@ -113,7 +113,7 @@ It is designed and written by **Hamza Jabbar Hussein Al-Bajlan** from Iraq.
 ### Latest release: H201 (26 December 2026)
 
 A completely new interface: transparent panels, icons and wallpaper drawn for HamzaOS, a file manager with coloured folders, mouse and keyboard settings, a clock that sets itself from the internet, file encryption, and a faster, steadier browser.
-This is a preview with the test seal. [What is new in detail](articles/hamzaos-h201.md) · [Releases page](../../releases)
+This is the first release with the official HamzaJabbarH101OS seal. [What is new in detail](articles/hamzaos-h201.md) · [Releases page](../../releases)
 
 ### What is inside
 
@@ -127,7 +127,7 @@ This is a preview with the test seal. [What is new in detail](articles/hamzaos-h
 - **Audio and video files** (MP3, OGG, FLAC, WAV, WebM, MKV) open from the file manager and play in the browser.
 - **Web browser** built on the open-source Ladybird engine, playing Opus, Vorbis, FLAC, VP8 and VP9 audio and video.
 - **Hamza Guard:** checks system files at boot, detects tampering and repairs it.
-- **Digital signature** named **HamzaJabbarH101OS** for official releases. Previews (H201 included) carry the test seal; the `verify` command shows which one you have.
+- **Digital signature** named **HamzaJabbarH101OS** for official releases, starting with H201. The `verify` command shows which one you have.
 
 ### Requirements
 
